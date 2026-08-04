@@ -80,10 +80,60 @@ install -D -m0644 LICENSE \
 
 %post
 if [ -f %{_datadir}/selinux/packages/nm_netbird.pp ] && command -v semodule >/dev/null 2>&1; then
-  if semodule -i %{_datadir}/selinux/packages/nm_netbird.pp >/dev/null 2>&1; then
-    mkdir -p %{_sharedstatedir}/%{name}
-    : >%{_sharedstatedir}/%{name}/selinux-policy-installed
+  if semodule -n -X 200 -i %{_datadir}/selinux/packages/nm_netbird.pp >/dev/null 2>&1; then
     echo "installed SELinux policy module nm_netbird"
+
+    legacy_marker=/var/lib/network-manager-netbird/selinux-policy-installed
+    if [ -e "$legacy_marker" ]; then
+      if [ -L "$legacy_marker" ] || [ ! -f "$legacy_marker" ] || [ -s "$legacy_marker" ]; then
+        echo "warning: refusing to trust invalid legacy SELinux ownership marker $legacy_marker" >&2
+      else
+        cleanup_legacy_marker() {
+          if rm -f "$legacy_marker"; then
+            rmdir /var/lib/network-manager-netbird 2>/dev/null || true
+          else
+            echo "warning: could not remove legacy SELinux ownership marker $legacy_marker; continuing installation" >&2
+          fi
+        }
+
+        modules=$(semodule -lfull -m 2>/dev/null) || modules=
+        if [ -z "$modules" ]; then
+          echo "warning: could not inspect SELinux policy checksums; preserving legacy priority-400 nm_netbird module" >&2
+        else
+          legacy_checksum=$(echo "$modules" | awk '
+            $1 == 400 && $2 == "nm_netbird" {
+              sub(/^sha256:/, "", $4); print $4; found = 1; exit
+            }
+            END { if (!found) exit 1 }
+          ') || legacy_checksum=
+          package_checksum=$(echo "$modules" | awk '
+            $1 == 200 && $2 == "nm_netbird" {
+              sub(/^sha256:/, "", $4); print $4; found = 1; exit
+            }
+            END { if (!found) exit 1 }
+          ') || package_checksum=
+
+          if [ -z "$legacy_checksum" ]; then
+            echo "legacy priority-400 SELinux policy module nm_netbird is not installed"
+            cleanup_legacy_marker
+          elif [ -z "$package_checksum" ]; then
+            echo "warning: could not identify package-owned priority-200 nm_netbird module; preserving legacy priority-400 module" >&2
+          elif [ "$legacy_checksum" != "$package_checksum" ]; then
+            echo "warning: legacy priority-400 nm_netbird policy differs from the package policy; preserving it as an administrator override" >&2
+          elif semodule -n -X 400 -r nm_netbird >/dev/null 2>&1; then
+            echo "removed legacy package-owned priority-400 SELinux policy module nm_netbird"
+            cleanup_legacy_marker
+          else
+            echo "warning: could not remove legacy package-owned priority-400 SELinux policy module nm_netbird; keeping $legacy_marker" >&2
+          fi
+        fi
+      fi
+    fi
+
+    if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled && \
+      command -v load_policy >/dev/null 2>&1; then
+      load_policy >/dev/null 2>&1 || true
+    fi
   else
     echo "warning: could not install SELinux policy module %{_datadir}/selinux/packages/nm_netbird.pp" >&2
   fi
@@ -117,13 +167,16 @@ fi
 
 %postun
 if [ "$1" -eq 0 ]; then
-  marker=%{_sharedstatedir}/%{name}/selinux-policy-installed
-  if [ -e "$marker" ] && command -v semodule >/dev/null 2>&1; then
-    if semodule -l 2>/dev/null | awk '{ print $1 }' | grep -qx nm_netbird; then
-      semodule -r nm_netbird >/dev/null 2>&1 || true
+  if command -v semodule >/dev/null 2>&1; then
+    if semodule -n -X 200 -r nm_netbird >/dev/null 2>&1; then
+      echo "removed package-owned priority-200 SELinux policy module nm_netbird"
+      if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled && \
+        command -v load_policy >/dev/null 2>&1; then
+        load_policy >/dev/null 2>&1 || true
+      fi
+    else
+      echo "warning: could not remove package-owned priority-200 SELinux policy module nm_netbird" >&2
     fi
-    rm -f "$marker"
-    rmdir %{_sharedstatedir}/%{name} 2>/dev/null || true
   fi
 fi
 

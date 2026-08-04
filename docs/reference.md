@@ -215,9 +215,10 @@ All targets are run via `task <name>`. See `Taskfile.yml` for full definitions.
 | `selinux:build:fedora` | Build and validate the `nm_netbird` SELinux policy module in a Fedora container for RPM packaging. |
 | `selinux:install` | Install the built SELinux policy module with `semodule`. |
 | `selinux:clean` | Remove generated SELinux policy build artifacts. |
-| `test` | Run Go unit tests + editor model tests. |
+| `test` | Run Go unit tests, editor model tests, and packaging compatibility tests. |
 | `test:go` | Run Go unit tests. |
 | `test:properties` | Run editor settings mapping tests. |
+| `test:packaging` | Run executable RPM/DEB lifecycle and immutable-host packaging tests. |
 | `test:race` | Run Go unit tests with race detector. |
 | `fmt` | Format Go code and tidy modules. |
 | `vet` | Run `go vet`. |

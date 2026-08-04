@@ -60,6 +60,9 @@ jobs:
       - name: Check git status
         run: git --no-pager diff --exit-code
 
+      - name: Run packaging compatibility tests
+        run: bash scripts/test-immutable-packaging.sh
+
       - name: Run Go tests
         run: go test ./...
 
