@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/netbirdio/network-manager-plugin/internal/netbird/daemonclient"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/daemonclient"
 )
 
 func timeoutCtxWithDefault(parent context.Context, activationTimeout time.Duration, fallback time.Duration) (context.Context, context.CancelFunc) {

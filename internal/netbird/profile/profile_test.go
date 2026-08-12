@@ -7,8 +7,8 @@ import (
 
 	"github.com/go-openapi/testify/v2/require"
 	"github.com/netbirdio/netbird/client/proto"
-	"github.com/netbirdio/network-manager-plugin/internal/netbird/daemonclient"
-	"github.com/netbirdio/network-manager-plugin/internal/netbird/profile"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/daemonclient"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/profile"
 )
 
 func TestPrepareActivationFillsMissingUsernameAndIDFromActiveProfile(t *testing.T) {

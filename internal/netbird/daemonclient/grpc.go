@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/netbirdio/netbird/client/proto"
-	"github.com/netbirdio/network-manager-plugin/internal/envconfig"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/envconfig"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/connectivity"

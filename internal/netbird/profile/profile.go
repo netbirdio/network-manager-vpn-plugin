@@ -8,8 +8,8 @@ import (
 	"strings"
 
 	"github.com/netbirdio/netbird/client/proto"
-	"github.com/netbirdio/network-manager-plugin/internal/netbird/daemonclient"
-	nbstatus "github.com/netbirdio/network-manager-plugin/internal/netbird/status"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/daemonclient"
+	nbstatus "github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/status"
 )
 
 var (

@@ -12,10 +12,10 @@ import (
 	"time"
 
 	"github.com/godbus/dbus/v5"
-	"github.com/netbirdio/network-manager-plugin/internal/envconfig"
-	"github.com/netbirdio/network-manager-plugin/internal/initsystem"
-	"github.com/netbirdio/network-manager-plugin/internal/netbird/daemonclient"
-	"github.com/netbirdio/network-manager-plugin/internal/nmplugin"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/envconfig"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/initsystem"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/daemonclient"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/nmplugin"
 )
 
 func main() {
