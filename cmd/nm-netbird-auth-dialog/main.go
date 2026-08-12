@@ -4,7 +4,7 @@ package main
 import (
 	"os"
 
-	"github.com/netbirdio/network-manager-plugin/internal/nmauthdialog"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/nmauthdialog"
 )
 
 func main() {

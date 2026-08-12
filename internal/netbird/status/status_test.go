@@ -5,7 +5,7 @@ import (
 
 	"github.com/go-openapi/testify/v2/require"
 	"github.com/netbirdio/netbird/client/proto"
-	nbstatus "github.com/netbirdio/network-manager-plugin/internal/netbird/status"
+	nbstatus "github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/status"
 )
 
 func TestMapStatusStrings(t *testing.T) {

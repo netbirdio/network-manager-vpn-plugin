@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/netbirdio/network-manager-plugin/internal/netbird/daemonclient"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/daemonclient"
 )
 
 const (

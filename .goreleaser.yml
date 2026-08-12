@@ -151,7 +151,7 @@ srpm:
   enabled: true
   package_name: network-manager-netbird
   spec_file: packaging/rpm/network-manager-netbird.spec.tmpl
-  import_path: github.com/netbirdio/network-manager-plugin
+  import_path: github.com/netbirdio/network-manager-vpn-plugin
   nfpmrpm:
     summary: NetworkManager VPN plugin for NetBird
     group: Applications/Internet

@@ -10,7 +10,7 @@ import (
 	"strings"
 
 	"github.com/godbus/dbus/v5"
-	"github.com/netbirdio/network-manager-plugin/internal/netbird/daemonclient"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/daemonclient"
 )
 
 const (

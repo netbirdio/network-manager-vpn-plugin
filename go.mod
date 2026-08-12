@@ -1,4 +1,4 @@
-module github.com/netbirdio/network-manager-plugin
+module github.com/netbirdio/network-manager-vpn-plugin
 
 go 1.26.2
 

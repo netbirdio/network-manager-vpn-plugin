@@ -12,9 +12,9 @@ import (
 
 	"github.com/godbus/dbus/v5"
 	"github.com/godbus/dbus/v5/introspect"
-	"github.com/netbirdio/network-manager-plugin/internal/netbird/daemonclient"
-	"github.com/netbirdio/network-manager-plugin/internal/netbird/profile"
-	nbstatus "github.com/netbirdio/network-manager-plugin/internal/netbird/status"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/daemonclient"
+	"github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/profile"
+	nbstatus "github.com/netbirdio/network-manager-vpn-plugin/internal/netbird/status"
 )
 
 const (
