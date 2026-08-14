@@ -172,12 +172,17 @@ tasks:
 
   test:
     desc: Run unit tests
-    deps: [test:go, test:properties]
+    deps: [test:go, test:properties, test:packaging]
 
   test:go:
     desc: Run Go unit tests
     cmds:
       - go test ./...
+
+  test:packaging:
+    desc: Run packaging compatibility tests
+    cmds:
+      - bash scripts/test-immutable-packaging.sh
 
   test:properties:
     desc: Run properties editor model tests

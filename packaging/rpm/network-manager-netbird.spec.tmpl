@@ -75,28 +75,14 @@ install -D -m0644 packaging/selinux/nm_netbird.te \
   %{buildroot}%{_datadir}/%{name}/selinux/nm_netbird.te
 install -D -m0644 packaging/selinux/nm_netbird.fc \
   %{buildroot}%{_datadir}/%{name}/selinux/nm_netbird.fc
+install -D -m0755 packaging/scripts/selinux-install-rpm.sh \
+  %{buildroot}%{_libexecdir}/nm-netbird-selinux-install
 install -D -m0644 LICENSE \
   %{buildroot}%{_datadir}/doc/%{name}/LICENSE
 
 %post
-if [ -f %{_datadir}/selinux/packages/nm_netbird.pp ] && command -v semodule >/dev/null 2>&1; then
-  if semodule -i %{_datadir}/selinux/packages/nm_netbird.pp >/dev/null 2>&1; then
-    mkdir -p %{_sharedstatedir}/%{name}
-    : >%{_sharedstatedir}/%{name}/selinux-policy-installed
-    echo "installed SELinux policy module nm_netbird"
-  else
-    echo "warning: could not install SELinux policy module %{_datadir}/selinux/packages/nm_netbird.pp" >&2
-  fi
-fi
-
-if command -v restorecon >/dev/null 2>&1; then
-  for path in \
-    %{_libexecdir}/nm-netbird-service \
-    %{_libexecdir}/nm-netbird-auth-dialog \
-    /run/netbird.sock \
-    /var/run/netbird.sock; do
-    [ -e "$path" ] && restorecon "$path" >/dev/null 2>&1 || true
-  done
+if ! %{_libexecdir}/nm-netbird-selinux-install; then
+  echo "warning: SELinux installation helper failed; continuing installation" >&2
 fi
 
 if command -v dbus-send >/dev/null 2>&1; then
@@ -117,13 +103,16 @@ fi
 
 %postun
 if [ "$1" -eq 0 ]; then
-  marker=%{_sharedstatedir}/%{name}/selinux-policy-installed
-  if [ -e "$marker" ] && command -v semodule >/dev/null 2>&1; then
-    if semodule -l 2>/dev/null | awk '{ print $1 }' | grep -qx nm_netbird; then
-      semodule -r nm_netbird >/dev/null 2>&1 || true
+  if command -v semodule >/dev/null 2>&1; then
+    if semodule -n -X 200 -r nm_netbird >/dev/null 2>&1; then
+      echo "removed package-owned priority-200 SELinux policy module nm_netbird"
+      if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled && \
+        command -v load_policy >/dev/null 2>&1; then
+        load_policy >/dev/null 2>&1 || true
+      fi
+    else
+      echo "warning: could not remove package-owned priority-200 SELinux policy module nm_netbird" >&2
     fi
-    rm -f "$marker"
-    rmdir %{_sharedstatedir}/%{name} 2>/dev/null || true
   fi
 fi
 
@@ -147,6 +136,7 @@ fi
 %license %{_datadir}/doc/%{name}/LICENSE
 %{_libexecdir}/nm-netbird-service
 %{_libexecdir}/nm-netbird-auth-dialog
+%{_libexecdir}/nm-netbird-selinux-install
 %{_prefix}/lib/NetworkManager/libnm-vpn-plugin-netbird.so
 %{_prefix}/lib/NetworkManager/libnm-vpn-plugin-netbird-editor.so
 %{_prefix}/lib/NetworkManager/libnm-gtk4-vpn-plugin-netbird-editor.so

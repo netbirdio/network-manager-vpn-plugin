@@ -259,11 +259,13 @@ nfpms:
         type: config|noreplace
       - src: packaging/selinux/nm_netbird.pp
         dst: /usr/share/selinux/packages/nm_netbird.pp
+      - src: packaging/scripts/selinux-install-rpm.sh
+        dst: /usr/libexec/nm-netbird-selinux-install
       - src: LICENSE
         dst: /usr/share/doc/network-manager-netbird/LICENSE
     scripts:
-      postinstall: packaging/scripts/postinstall.sh
-      postremove: packaging/scripts/postremove.sh
+      postinstall: packaging/scripts/postinstall-rpm.sh
+      postremove: packaging/scripts/postremove-rpm.sh
     rpm:
       signature:
         key_file: '{{ if index .Env "GPG_RPM_KEY_FILE" }}{{ .Env.GPG_RPM_KEY_FILE }}{{ end }}'
